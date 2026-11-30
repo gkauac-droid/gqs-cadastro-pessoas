@@ -1,50 +1,54 @@
 # Cadastro de Pessoas
 
-Aplicacao de console em Python desenvolvida na disciplina Gestao da Qualidade de Software. O menu permite cadastrar, consultar por nome, alterar e listar pessoas. A opcao de analise mostra a faixa etaria, avalia o e-mail e informa a condicao de contato.
+Projeto da disciplina Gestao da Qualidade de Software (UTFPR, Medianeira). E um cadastro de pessoas em Python, de console, que foi evoluindo ao longo do semestre: modularizacao, orientacao a objetos, analise estatica, testes automatizados e MySQL com Docker.
 
-## Executar
+## Funcionalidades
 
-Na raiz do projeto, execute:
+Cadastrar, consultar, alterar, listar e analisar pessoas, por um menu no terminal. Os dados ficam em memoria durante a execucao.
 
-```console
-python src/main.py
-```
+## Tecnologias
 
-Para experimentar, escolha **1**, informe um nome ficticio, a idade e um e-mail. Escolha **2** e digite o mesmo nome para consultar o registro. A opcao **6** encerra a sessao. O repositorio padrao guarda os dados em memoria durante essa execucao.
+Python, PyTest, PyLint, pre-commit, Radon, Git/GitHub, Docker e MySQL 8.4.
 
-## Ambiente de desenvolvimento no Windows
+## Organizacao
 
-No PowerShell, a partir da raiz do projeto:
+- `src/`: codigo (`main.py` menu, `cadastro.py` regras, `pessoa.py` dados, `repositorio_pessoas*.py` armazenamento)
+- `tests/`: testes automatizados
+- `infra/`: `compose.yaml` e roteiro do MySQL com replicacao
+- `.pylintrc`, `.pre-commit-config.yaml`, `pytest.ini`: configuracao das ferramentas
+- `CONTRIBUTING.md`: como contribuir
+
+## Preparar o ambiente
+
+No PowerShell, na raiz do projeto:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+pre-commit install
+```
+
+## Executar
+
+```powershell
+python src/main.py
+```
+
+## Testes
+
+```powershell
 python -m pytest -v
 ```
 
-## Organizacao
+## Docker e MySQL
 
-| Caminho | Responsabilidade |
-| --- | --- |
-| `src/main.py` | Menu e interacao pelo terminal |
-| `src/cadastro.py` | Operacoes do cadastro |
-| `src/pessoa.py` | Dados de uma pessoa |
-| `src/repositorio_pessoas.py` | Contrato de armazenamento |
-| `src/repositorio_pessoas_memoria.py` | Armazenamento em memoria |
-| `tests/` | Testes automatizados de cadastro e busca |
-
-## Laboratorio MySQL
-
-O arquivo `infra/compose.yaml` define dois servicos de MySQL para as praticas de banco de dados. Para inicia-los e consultar o estado dos conteineres, use:
-
-```console
+```powershell
 docker compose -f infra/compose.yaml up -d
-docker compose -f infra/compose.yaml ps
 ```
 
-O servico `principal` usa a porta local 3307 e o servico `replica` usa a 3308. A aplicacao de console continua usando o repositorio em memoria quando esses servicos estao ativos.
+Sobe o MySQL principal (porta 3307) e a replica (3308). A replicacao e configurada seguindo o [laboratorio da Aula 11](infra/LABORATORIO.md). A aplicacao usa o repositorio em memoria; o `RepositorioPessoasMySQL` foi feito na Aula 12, por Pull Request, no repositorio do par: https://github.com/GuilhermeNestor/GQS
 
-Para configurar o canal de replicacao e testar a persistencia e a retomada apos uma parada, siga o [laboratorio da Aula 11](infra/LABORATORIO.md).
+## Qualidade
 
-Para enviar melhorias, consulte o [guia de contribuicao](CONTRIBUTING.md).
+O PyLint (`python -m pylint src`) e o PyTest rodam a cada commit pelo pre-commit. A complexidade foi medida com Radon (`radon cc src -s`). Os commits seguem o padrao `feat:`, `fix:`, `refactor:`, `test:`, `chore:` e `docs:`.
