@@ -47,7 +47,14 @@ python -m pytest -v
 docker compose -f infra/compose.yaml up -d
 ```
 
-Sobe o MySQL principal (porta 3307) e a replica (3308). A replicacao e configurada seguindo o [laboratorio da Aula 11](infra/LABORATORIO.md). A aplicacao usa o repositorio em memoria; o `RepositorioPessoasMySQL` foi feito na Aula 12, por Pull Request, no repositorio do par: https://github.com/GuilhermeNestor/GQS
+Sobe o MySQL principal (porta 3307) e a replica (3308). A replicacao e configurada seguindo o [laboratorio da Aula 11](infra/LABORATORIO.md). Por padrao a aplicacao usa o repositorio em memoria. Para usar o MySQL (`RepositorioPessoasMySQL`, feito na Aula 12), defina as variaveis de ambiente antes de executar. A tabela `cadastro.pessoa` e criada pelo roteiro do laboratorio.
+
+```powershell
+$env:DB_PORT="3307"; $env:DB_USER="root"; $env:DB_PASSWORD="<senha do compose>"
+python src/main.py
+```
+
+Sem `DB_PORT`, o programa volta a usar a memoria. O mesmo repositorio MySQL foi entregue por Pull Request no repositorio do par: https://github.com/GuilhermeNestor/GQS
 
 ## Qualidade
 
