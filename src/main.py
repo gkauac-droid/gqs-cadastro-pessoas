@@ -4,7 +4,18 @@ Este modulo conversa com o usuario (input e print) e coordena a aplicacao.
 As regras do cadastro ficam em CadastroPessoas; os dados, em Pessoa.
 """
 
+import os
+
 from cadastro import CadastroPessoas
+from repositorio_pessoas_memoria import RepositorioPessoasMemoria
+from repositorio_pessoas_mysql import RepositorioPessoasMySQL
+
+
+def criar_repositorio():
+    """Usa MySQL se DB_PORT estiver definida no ambiente; senao, memoria."""
+    if os.environ.get("DB_PORT"):
+        return RepositorioPessoasMySQL.aPartirDoAmbiente()
+    return RepositorioPessoasMemoria()
 
 
 def exibir_menu():
@@ -153,7 +164,7 @@ def listar_pessoas(cadastro):
 
 def executar():
     """Executa o menu principal da aplicacao."""
-    cadastro = CadastroPessoas()
+    cadastro = CadastroPessoas(criar_repositorio())
 
     opcao = 0
 
